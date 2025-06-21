@@ -25,6 +25,10 @@ from sklearn.ensemble import (
 )
 
 import mlflow
+import joblib 
+import dagshub
+dagshub.init(repo_owner='mananbabbar321', repo_name='networksecurity', mlflow=True)
+
 
 
 class ModelTrainer:
@@ -47,8 +51,16 @@ class ModelTrainer:
             mlflow.log_metric("f1_score",f1_score)
             mlflow.log_metric("precision",precision_score)
             mlflow.log_metric("recall_score",recall_score)
-            mlflow.sklearn.log_model(best_model,"model")
+            # mlflow.sklearn.log_model(best_model,"model")
+            model_path = "model.pkl"
+            joblib.dump(best_model, model_path)
 
+              # Log model file as an artifact (this works with DagsHub)
+            mlflow.log_artifact(model_path)
+
+        # (Optional) clean up model file after logging
+            if os.path.exists(model_path):
+                 os.remove(model_path)
 
 
 
@@ -120,7 +132,7 @@ class ModelTrainer:
         Network_Model=NetworkModel(preprocessor=preprocessor,model=best_model)
         save_object(self.model_trainer_config.trained_model_file_path,obj=NetworkModel)
         #model pusher
-        # save_object("final_model/model.pkl",best_model)
+        save_object("final_model/model.pkl",best_model)
         
 
         ## Model Trainer Artifact
