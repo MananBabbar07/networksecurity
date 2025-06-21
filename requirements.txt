@@ -6,4 +6,5 @@ certifi
 scikit-learn
 # pymongo[srv]==3.6
 pyaml
+mlflow
 # -e .

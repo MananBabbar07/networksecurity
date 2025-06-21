@@ -1,0 +1,14 @@
+artifact_uri: file:///D:/MLprojects/NetworkSecurity/mlruns/0/a57ff50c420a4d8585dbdec49169e875/artifacts
+end_time: 1750496609931
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: a57ff50c420a4d8585dbdec49169e875
+run_name: redolent-ram-75
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1750496600640
+status: 3
+tags: []
+user_id: manan
